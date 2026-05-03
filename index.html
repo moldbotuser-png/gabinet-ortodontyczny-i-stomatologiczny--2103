@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gabinet Łojczyk Aleksandra - Ortodoncja i Stomatologia Mielec</title>
+    <meta name="description" content="Profesjonalny gabinet stomatologiczno-ortodontyczny w Mielcu. Twój zdrowy i piękny uśmiech zaczyna się tutaj. Umów wizytę telefonicznie.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2196F3',
+                        accent1: '#FFC107',
+                        accent2: '#E91E63',
+                        surface: '#F8F8F8',
+                        content: '#333333',
+                    },
+                    fontFamily: {
+                        heading: ['Montserrat', 'sans-serif'],
+                        body: ['Open Sans', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Custom Styles for Animation Safety */
+        .animate-on-scroll {
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .fade-in-up {
+            opacity: 0.1; /* Not zero, but low for safety */
+            transform: translateY(20px);
+        }
+
+        .scale-in {
+            opacity: 0.1;
+            transform: scale(0.95);
+        }
+
+        .animated.fade-in-up {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .animated.scale-in {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Hero Gradient Rule */
+        .hero-bg {
+            background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('https://images.unsplash.com/photo-1596707328639-5095e7c3e1e0?w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* Glass effect */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2196F3;
+            border-radius: 4px;
+        }
+
+        .stat-card:hover i {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        /* Mobile Bottom Nav */
+        @media (max-width: 767px) {
+            .mobile-bottom-bar {
+                box-shadow: 0 -4px 15px rgba(0,0,0,0.1);
+            }
+        }
+    </style>
+
+    <noscript>
+        <style>
+            .animate-on-scroll { opacity: 1 !important; transform: none !important; }
+        </style>
+    </noscript>
+</head>
+<body class="bg-surface text-content font-body leading-relaxed">
+
+    <!-- 1. NAVIGATION -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="flex items-center justify-between py-4">
+                <!-- Logo -->
+                <a href="#" class="flex items-center space-x-2 group">
+                    <div class="w-10 h-10 bg-primary flex items-center justify-center rounded-lg shadow-lg group-hover:rotate-12 transition-transform">
+                        <i class="fas fa-tooth text-white text-xl"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-heading font-extrabold text-lg md:text-xl leading-tight uppercase">ALEKSANDRA ŁOJCYK</span>
+                        <span class="text-[10px] md:text-xs font-semibold tracking-widest text-primary uppercase">Stomatologia i Ortodoncja</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#o-nas" class="font-semibold text-sm hover:text-primary transition-colors uppercase tracking-wider">O nas</a>
+                    <a href="#uslugi" class="font-semibold text-sm hover:text-primary transition-colors uppercase tracking-wider">Usługi</a>
+                    <a href="#zespol" class="font-semibold text-sm hover:text-primary transition-colors uppercase tracking-wider">Zespół</a>
+                    <a href="#opinie" class="font-semibold text-sm hover:text-primary transition-colors uppercase tracking-wider">Opinie</a>
+                    <a href="#faq" class="font-semibold text-sm hover:text-primary transition-colors uppercase tracking-wider">FAQ</a>
+                    <a href="#kontakt" class="font-semibold text-sm hover:text-primary transition-colors uppercase tracking-wider">Kontakt</a>
+                </div>
+
+                <!-- Desktop CTA -->
+                <div class="hidden md:block">
+                    <a href="tel:+48175862226" class="bg-primary hover:bg-[#1976D2] text-white px-6 py-3 rounded-full font-bold text-sm transition-all shadow-md hover:shadow-lg transform hover:-translate-y-1 block">
+                        UMÓW WIZYTĘ
+                    </a>
+                </div>
+
+                <!-- Mobile Hamburger -->
+                <button id="hamburger" class="md:hidden text-2xl focus:outline-none focus:text-primary transition-colors" aria-label="Menu mobilne">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-white border-b border-gray-100 shadow-2xl py-8 px-4 flex-col space-y-4 animate-on-scroll">
+            <a href="#o-nas" class="mobile-link text-lg font-bold text-center py-2 hover:text-primary">O NAS</a>
+            <a href="#uslugi" class="mobile-link text-lg font-bold text-center py-2 hover:text-primary">USŁUGI</a>
+            <a href="#zespol" class="mobile-link text-lg font-bold text-center py-2 hover:text-primary">ZESPÓŁ</a>
+            <a href="#opinie" class="mobile-link text-lg font-bold text-center py-2 hover:text-primary">OPINIE</a>
+            <a href="#faq" class="mobile-link text-lg font-bold text-center py-2 hover:text-primary">FAQ</a>
+            <a href="#kontakt" class="mobile-link text-lg font-bold text-center py-2 hover:text-primary">KONTAKT</a>
+            <a href="tel:+48175862226" class="bg-accent2 text-white py-4 rounded-xl text-center font-bold shadow-lg">UMÓW WIZYTĘ</a>
+        </div>
+    </nav>
+
+    <!-- 2. HERO SECTION -->
+    <header id="home" class="hero-bg min-h-screen flex items-center pt-20">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="max-w-4xl">
+                <div class="inline-block px-4 py-1 bg-accent1 text-content font-bold text-xs uppercase tracking-widest rounded-full mb-6">
+                    Ortodonta Mielec
+                </div>
+                <h1 class="font-heading font-extrabold text-5xl md:text-7xl lg:text-8xl text-white mb-8 leading-[1] uppercase tracking-tighter fade-in-up animate-on-scroll">
+                    Twój Zdrowy i <span class="text-primary italic">Piękny</span> Uśmiech <br class="hidden md:block"> Zaczyna Się Tutaj.
+                </h1>
+                <p class="text-lg md:text-2xl text-gray-200 mb-10 max-w-2xl font-light fade-in-up animate-on-scroll" style="transition-delay: 0.1s;">
+                    Kompleksowa opieka stomatologiczna i ortodontyczna w Mielcu – z pasją i precyzją, dla całej rodziny.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 fade-in-up animate-on-scroll" style="transition-delay: 0.2s;">
+                    <a href="tel:+48175862226" class="bg-primary hover:bg-[#1976D2] text-white px-8 py-5 rounded-full font-extrabold text-lg transition-all shadow-xl hover:shadow-2xl text-center">
+                        UMÓW WIZYTĘ TERAZ
+                    </a>
+                    <a href="#uslugi" class="bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/30 px-8 py-5 rounded-full font-extrabold text-lg transition-all text-center">
+                        POZNAJ NASZE USŁUGI
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. TRUST BAR -->
+    <section class="bg-white py-12 relative z-10 -mt-10 md:-mt-16 mx-4 md:mx-10 rounded-3xl shadow-2xl">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-4 divide-x-0 md:divide-x divide-gray-100">
+                <div class="text-center px-4 stat-card transition-all">
+                    <div class="text-primary text-4xl mb-2"><i class="fas fa-award"></i></div>
+                    <div class="text-3xl font-heading font-extrabold text-content">20+</div>
+                    <p class="text-xs font-bold text-gray-500 uppercase tracking-widest">Lat Doświadczenia</p>
+                </div>
+                <div class="text-center px-4 stat-card transition-all">
+                    <div class="text-accent1 text-4xl mb-2"><i class="fas fa-users"></i></div>
+                    <div class="text-3xl font-heading font-extrabold text-content">Tysiące</div>
+                    <p class="text-xs font-bold text-gray-500 uppercase tracking-widest">Zadowolonych Pacjentów</p>
+                </div>
+                <div class="text-center px-4 stat-card transition-all">
+                    <div class="text-accent2 text-4xl mb-2"><i class="fas fa-microscope"></i></div>
+                    <div class="text-3xl font-heading font-extrabold text-content">Nowoczesne</div>
+                    <p class="text-xs font-bold text-gray-500 uppercase tracking-widest">Technologie</p>
+                </div>
+                <div class="text-center px-4 stat-card transition-all">
+                    <div class="text-green-500 text-4xl mb-2"><i class="fas fa-check-circle"></i></div>
+                    <div class="text-2xl font-heading font-extrabold text-content">Indywidualne</div>
+                    <p class="text-xs font-bold text-gray-500 uppercase tracking-widest">Podejście</p>
+                </div>
+            </div>
+            
+            <div class="mt-12 pt-8 border-t border-gray-50 flex flex-wrap justify-center gap-6 md:gap-12 opacity-60">
+                <div class="flex items-center space-x-2 font-bold text-sm tracking-widest uppercase">
+                    <i class="fas fa-shield-alt text-primary"></i>
+                    <span>Certyfikowany Gabinet</span>
+                </div>
+                <div class="flex items-center space-x-2 font-bold text-sm tracking-widest uppercase">
+                    <i class="fas fa-smile text-accent1"></i>
+                    <span>Bezbolesne Leczenie</span>
+                </div>
+                <div class="flex items-center space-x-2 font-bold text-sm tracking-widest uppercase">
+                    <i class="fas fa-heart text-accent2"></i>
+                    <span>Przyjazna Atmosfera</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SERVICES -->
+    <section id="uslugi" class="py-24 md:py-32 bg-surface">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+                <div class="max-w-2xl">
+                    <h2 class="font-heading font-extrabold text-4xl md:text-6xl text-content mb-6 uppercase tracking-tighter scale-in animate-on-scroll">
+                        Nasze <span class="text-primary italic">Specjalizacje</span>
+                    </h2>
+                    <p class="text-lg text-gray-600 font-light fade-in-up animate-on-scroll">
+                        Oferujemy pełny zakres usług stomatologicznych i ortodontycznych, dostosowanych do indywidualnych potrzeb każdego pacjenta.
+                    </p>
+                </div>
+                <div class="fade-in-up animate-on-scroll">
+                    <a href="tel:+48175862226" class="group flex items-center space-x-3 text-primary font-bold text-lg">
+                        <span>ZAPYTAJ O INNE USŁUGI</span>
+                        <i class="fas fa-arrow-right transition-transform group-hover:translate-x-2"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service Card 1 -->
+                <div class="bg-white p-10 rounded-[2.5rem] shadow-xl hover:shadow-2xl transition-all border-b-8 border-primary group hover:-translate-y-2 scale-in animate-on-scroll">
+                    <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center text-primary text-3xl mb-8 group-hover:bg-primary group-hover:text-white transition-all">
+                        <i class="fas fa-tooth"></i>
+                    </div>
+                    <h3 class="font-heading font-extrabold text-2xl mb-4 uppercase tracking-tight">Stomatologia Zachowawcza</h3>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        Zadbaj o zdrowie swoich zębów dzięki profesjonalnym zabiegom stomatologii zachowawczej. Oferujemy leczenie próchnicy, wypełnienia estetyczne i profilaktykę.
+                    </p>
+                    <a href="tel:+48175862226" class="font-bold text-primary hover:underline flex items-center space-x-2">
+                        <span>UMÓW TERMIN</span>
+                        <i class="fas fa-chevron-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div class="bg-white p-10 rounded-[2.5rem] shadow-xl hover:shadow-2xl transition-all border-b-8 border-accent1 group hover:-translate-y-2 scale-in animate-on-scroll" style="transition-delay: 0.1s;">
+                    <div class="w-16 h-16 bg-accent1/10 rounded-2xl flex items-center justify-center text-accent1 text-3xl mb-8 group-hover:bg-accent1 group-hover:text-white transition-all">
+                        <i class="fas fa-user-doctor"></i>
+                    </div>
+                    <h3 class="font-heading font-extrabold text-2xl mb-4 uppercase tracking-tight">Chirurgia Stomatologiczna</h3>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        Wykonujemy precyzyjne zabiegi chirurgiczne w komfortowej i bezpiecznej atmosferze. Od ekstrakcji zębów po bardziej złożone procedury.
+                    </p>
+                    <a href="tel:+48175862226" class="font-bold text-accent1 hover:underline flex items-center space-x-2">
+                        <span>DOWIEDZ SIĘ WIĘCEJ</span>
+                        <i class="fas fa-chevron-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Service Card 3 -->
+                <div class="bg-white p-10 rounded-[2.5rem] shadow-xl hover:shadow-2xl transition-all border-b-8 border-accent2 group hover:-translate-y-2 scale-in animate-on-scroll" style="transition-delay: 0.2s;">
+                    <div class="w-16 h-16 bg-accent2/10 rounded-2xl flex items-center justify-center text-accent2 text-3xl mb-8 group-hover:bg-accent2 group-hover:text-white transition-all">
+                        <i class="fas fa-smile-wink"></i>
+                    </div>
+                    <h3 class="font-heading font-extrabold text-2xl mb-4 uppercase tracking-tight">Protetyka</h3>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        Przywróć pełną funkcjonalność i estetykę swojego uśmiechu dzięki nowoczesnym rozwiązaniom protetycznym. Oferujemy korony, mosty i licówki.
+                    </p>
+                    <a href="tel:+48175862226" class="font-bold text-accent2 hover:underline flex items-center space-x-2">
+                        <span>KONSULTACJA</span>
+                        <i class="fas fa-chevron-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Service Card 4 -->
+                <div class="bg-white p-10 rounded-[2.5rem] shadow-xl hover:shadow-2xl transition-all border-b-8 border-primary group hover:-translate-y-2 scale-in animate-on-scroll">
+                    <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center text-primary text-3xl mb-8 group-hover:bg-primary group-hover:text-white transition-all">
+                        <i class="fas fa-teeth"></i>
+                    </div>
+                    <h3 class="font-heading font-extrabold text-2xl mb-4 uppercase tracking-tight">Ortodoncja</h3>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        Specjalizujemy się w leczeniu wad zgryzu u dzieci i dorosłych. Zapewniamy prosty i harmonijny uśmiech, poprawiając estetykę i zdrowie.
+                    </p>
+                    <a href="tel:+48175862226" class="font-bold text-primary hover:underline flex items-center space-x-2">
+                        <span>APARATY</span>
+                        <i class="fas fa-chevron-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Service Card 5 -->
+                <div class="bg-white p-10 rounded-[2.5rem] shadow-xl hover:shadow-2xl transition-all border-b-8 border-accent1 group hover:-translate-y-2 scale-in animate-on-scroll" style="transition-delay: 0.1s;">
+                    <div class="w-16 h-16 bg-accent1/10 rounded-2xl flex items-center justify-center text-accent1 text-3xl mb-8 group-hover:bg-accent1 group-hover:text-white transition-all">
+                        <i class="fas fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3 class="font-heading font-extrabold text-2xl mb-4 uppercase tracking-tight">Stomatologia Estetyczna</h3>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        Podkreśl naturalne piękno swojego uśmiechu. Oferujemy wybielanie zębów, bonding oraz korektę kształtu i koloru.
+                    </p>
+                    <a href="tel:+48175862226" class="font-bold text-accent1 hover:underline flex items-center space-x-2">
+                        <span>ZOBACZ EFEKTY</span>
+                        <i class="fas fa-chevron-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Service Card 6 -->
+                <div class="bg-white p-10 rounded-[2.5rem] shadow-xl hover:shadow-2xl transition-all border-b-8 border-accent2 group hover:-translate-y-2 scale-in animate-on-scroll" style="transition-delay: 0.2s;">
+                    <div class="w-16 h-16 bg-accent2/10 rounded-2xl flex items-center justify-center text-accent2 text-3xl mb-8 group-hover:bg-accent2 group-hover:text-white transition-all">
+                        <i class="fas fa-hands-wash"></i>
+                    </div>
+                    <h3 class="font-heading font-extrabold text-2xl mb-4 uppercase tracking-tight">Profilaktyka i Higiena</h3>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        Klucz do zdrowego uśmiechu leży w profilaktyce. Oferujemy profesjonalne czyszczenie, usuwanie kamienia i instruktaż higieny.
+                    </p>
+                    <a href="tel:+48175862226" class="font-bold text-accent2 hover:underline flex items-center space-x-2">
+                        <span>HIGIENIZACJA</span>
+                        <i class="fas fa-chevron-right text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. ABOUT SECTION -->
+    <section id="o-nas" class="py-24 md:py-32 bg-white overflow-hidden">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <!-- Image Side -->
+                <div class="relative fade-in-up animate-on-scroll">
+                    <div class="absolute -top-10 -left-10 w-40 h-40 bg-accent1/20 rounded-full blur-3xl"></div>
+                    <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-primary/20 rounded-full blur-3xl"></div>
+                    <div class="relative z-10 rounded-[3rem] overflow-hidden shadow-2xl border-4 border-white">
+                        <img src="https://images.unsplash.com/photo-1517841901679-b879dbb9d88d?w=800&q=80" alt="Lekarz stomatolog Aleksandra Łojczyk" class="w-full h-auto object-cover transform hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="absolute bottom-6 right-6 bg-white p-6 rounded-2xl shadow-xl z-20 max-w-[200px] border-l-4 border-primary">
+                        <p class="text-xs font-bold text-primary uppercase tracking-widest mb-1">Misja</p>
+                        <p class="text-sm font-semibold text-content italic">"Twój uśmiech to moja pasja. Każdy pacjent zasługuje na wyjątkową troskę."</p>
+                    </div>
+                </div>
+
+                <!-- Text Side -->
+                <div id="zespol" class="fade-in-up animate-on-scroll">
+                    <h6 class="text-primary font-extrabold text-sm uppercase tracking-[0.3em] mb-4">Poznaj naszą historię</h6>
+                    <h2 class="font-heading font-extrabold text-4xl md:text-5xl text-content mb-8 uppercase tracking-tighter leading-tight">
+                        PROFESJONALIZM <br> <span class="text-primary">I DOŚWIADCZENIE</span>
+                    </h2>
+                    <div class="space-y-6 text-gray-600 text-lg font-light leading-relaxed">
+                        <p>
+                            Nazywam się <span class="font-bold text-content">Aleksandra Łojczyk</span> i jestem właścicielką Gabinetu Stomatologiczno-Ortodontycznego w Mielcu. Moja pasja do stomatologii i ortodoncji napędza mnie do ciągłego doskonalenia i zapewniania pacjentom usług na najwyższym poziomie.
+                        </p>
+                        <p>
+                            W moim gabinecie stawiam na <span class="font-semibold text-primary">indywidualne podejście</span> do każdego pacjenta, ponieważ wierzę, że każdy uśmiech jest unikalny i zasługuje na spersonalizowaną opiekę. 
+                        </p>
+                        <p>
+                            Moje wieloletnie doświadczenie i zaangażowanie w najnowsze technologie gwarantują skuteczne, bezpieczne i komfortowe leczenie. Zapraszam Cię do miejsca, gdzie Twoje zdrowie i piękno uśmiechu są najważniejsze.
+                        </p>
+                    </div>
+                    <div class="mt-12 flex flex-wrap gap-8">
+                        <div>
+                            <p class="text-primary font-heading font-extrabold text-3xl">20+</p>
+                            <p class="text-xs font-bold uppercase tracking-widest text-gray-400">Lat w zawodzie</p>
+                        </div>
+                        <div>
+                            <p class="text-accent1 font-heading font-extrabold text-3xl">100%</p>
+                            <p class="text-xs font-bold uppercase tracking-widest text-gray-400">Bezpieczeństwa</p>
+                        </div>
+                        <div>
+                            <p class="text-accent2 font-heading font-extrabold text-3xl">5.0</p>
+                            <p class="text-xs font-bold uppercase tracking-widest text-gray-400">Ocena Pacjentów</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. SOCIAL PROOF / REVIEWS -->
+    <section id="opinie" class="py-24 md:py-32 bg-surface">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="text-center mb-16">
+                <h2 class="font-heading font-extrabold text-4xl md:text-6xl text-content mb-6 uppercase tracking-tighter scale-in animate-on-scroll">
+                    Głos Naszych <span class="text-accent2 italic">Pacjentów</span>
+                </h2>
+                <div class="flex justify-center items-center space-x-2 text-accent1 text-xl mb-4 fade-in-up animate-on-scroll">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <span class="text-content font-bold ml-2">5.0 / 5</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <!-- Review 1 -->
+                <div class="bg-white p-8 md:p-12 rounded-[2rem] shadow-lg border-l-8 border-primary flex flex-col justify-between scale-in animate-on-scroll">
+                    <div>
+                        <div class="text-gray-200 text-6xl font-serif mb-0 leading-[0]">“</div>
+                        <p class="text-gray-600 text-lg mb-8 italic">
+                            "Od lat jestem pacjentką Pani Aleksandry i zawsze wychodzę z gabinetu zadowolona. Pełen profesjonalizm i serdeczne podejście. Polecam każdemu!"
+                        </p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-extrabold">AK</div>
+                        <div>
+                            <p class="font-bold text-content">Anna Kowalska</p>
+                            <p class="text-xs font-semibold text-gray-400">Pacjentka od 2024</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-white p-8 md:p-12 rounded-[2rem] shadow-lg border-l-8 border-accent1 flex flex-col justify-between scale-in animate-on-scroll" style="transition-delay: 0.1s;">
+                    <div>
+                        <div class="text-gray-200 text-6xl font-serif mb-0 leading-[0]">“</div>
+                        <p class="text-gray-600 text-lg mb-8 italic">
+                            "Moje dzieci uwielbiają wizyty u Pani Łojczyk! Ortodoncja bez stresu, a efekty leczenia przeszły nasze oczekiwania. Dziękujemy!"
+                        </p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-accent1 rounded-full flex items-center justify-center text-white font-extrabold">MN</div>
+                        <div>
+                            <p class="font-bold text-content">Marek Nowak</p>
+                            <p class="text-xs font-semibold text-gray-400">Tato pacjenta, 2023</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-white p-8 md:p-12 rounded-[2rem] shadow-lg border-l-8 border-accent2 flex flex-col justify-between scale-in animate-on-scroll" style="transition-delay: 0.2s;">
+                    <div>
+                        <div class="text-gray-200 text-6xl font-serif mb-0 leading-[0]">“</div>
+                        <p class="text-gray-600 text-lg mb-8 italic">
+                            "Potrzebowałem pilnej pomocy i zostałem przyjęty niemal od ręki. Szybka, skuteczna i bezbolesna interwencja. To mój nowy stomatolog w Mielcu!"
+                        </p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-accent2 rounded-full flex items-center justify-center text-white font-extrabold">PZ</div>
+                        <div>
+                            <p class="font-bold text-content">Piotr Zieliński</p>
+                            <p class="text-xs font-semibold text-gray-400">Pacjent, 2024</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 4 -->
+                <div class="bg-white p-8 md:p-12 rounded-[2rem] shadow-lg border-l-8 border-primary flex flex-col justify-between scale-in animate-on-scroll" style="transition-delay: 0.3s;">
+                    <div>
+                        <div class="text-gray-200 text-6xl font-serif mb-0 leading-[0]">“</div>
+                        <p class="text-gray-600 text-lg mb-8 italic">
+                            "Protetyka na najwyższym poziomie. Odzyskałam komfort jedzenia i piękny uśmiech. Gabinet godny zaufania."
+                        </p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-extrabold">EW</div>
+                        <div>
+                            <p class="font-bold text-content">Ewa Wiśniewska</p>
+                            <p class="text-xs font-semibold text-gray-400">Pacjentka, 2023</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12 fade-in-up animate-on-scroll">
+                <a href="https://www.google.com/maps/search/?api=1&query=Gabinet Ortodontyczny i Stomatologiczny Łojczyk Aleksandra+Narutowicza 11, 39-300 Mielec, Poland&action=reviews" target="_blank" class="text-content font-bold border-b-2 border-primary pb-2 hover:text-primary transition-colors">ZOBACZ WSZYSTKIE OPINIE W GOOGLE</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. GALLERY SECTION -->
+    <section class="py-24 md:py-32 bg-white">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+                <div>
+                    <h2 class="font-heading font-extrabold text-4xl md:text-6xl text-content mb-6 uppercase tracking-tighter scale-in animate-on-scroll">
+                        Nowoczesny <span class="text-accent1 italic">Gabinet</span>
+                    </h2>
+                    <p class="text-lg text-gray-600 font-light fade-in-up animate-on-scroll">
+                        Nasze przestrzenie są zaprojektowane tak, aby zapewnić Państwu maksymalny komfort i bezpieczeństwo.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+                <div class="rounded-3xl overflow-hidden shadow-lg h-64 md:h-80 scale-in animate-on-scroll">
+                    <img src="https://images.unsplash.com/photo-1596707328639-5095e7c3e1e0?w=800&q=80" alt="Gabinet stomatologiczny" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="rounded-3xl overflow-hidden shadow-lg h-64 md:h-80 scale-in animate-on-scroll" style="transition-delay: 0.1s;">
+                    <img src="https://images.unsplash.com/photo-1560700508-3e4b7b2b0f4a?w=800&q=80" alt="Zadowolona pacjentka" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="rounded-3xl overflow-hidden shadow-lg h-64 md:h-80 scale-in animate-on-scroll" style="transition-delay: 0.2s;">
+                    <img src="https://images.unsplash.com/photo-1542810636-f36b666710b7?w=800&q=80" alt="Narzędzia stomatologiczne" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="rounded-3xl overflow-hidden shadow-lg h-64 md:h-80 scale-in animate-on-scroll">
+                    <img src="https://images.unsplash.com/photo-1517841901679-b879dbb9d88d?w=800&q=80" alt="Konsultacja z pacjentem" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="rounded-3xl overflow-hidden shadow-lg h-64 md:h-80 scale-in animate-on-scroll" style="transition-delay: 0.1s;">
+                    <img src="https://images.unsplash.com/photo-1520684132800-d8b4e7b8f9a2?w=800&q=80" alt="Aparat ortodontyczny" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="rounded-3xl overflow-hidden shadow-lg h-64 md:h-80 scale-in animate-on-scroll" style="transition-delay: 0.2s;">
+                    <img src="https://images.unsplash.com/photo-1557672228-4e58b14a8f9d?w=800&q=80" alt="Rodzina w gabinecie" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. FAQ SECTION -->
+    <section id="faq" class="py-24 md:py-32 bg-surface">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="font-heading font-extrabold text-4xl md:text-6xl text-content mb-6 uppercase tracking-tighter scale-in animate-on-scroll">
+                        Często Zadawane <span class="text-primary italic">Pytania</span>
+                    </h2>
+                    <p class="text-lg text-gray-600 font-light fade-in-up animate-on-scroll">
+                        Odpowiadamy na najważniejsze kwestie nurtujące naszych pacjentów.
+                    </p>
+                </div>
+
+                <div class="space-y-4 fade-in-up animate-on-scroll">
+                    <!-- FAQ 1 -->
+                    <div class="bg-white rounded-3xl shadow-md overflow-hidden transition-all group">
+                        <button class="w-full flex items-center justify-between p-6 md:p-8 text-left focus:outline-none faq-toggle">
+                            <span class="text-lg md:text-xl font-bold uppercase tracking-tight">Czy przyjmujecie nowych pacjentów?</span>
+                            <i class="fas fa-plus text-primary text-xl transition-transform"></i>
+                        </button>
+                        <div class="faq-content hidden px-6 md:px-8 pb-8 text-gray-600 text-lg border-t border-gray-50 pt-6">
+                            Tak, serdecznie zapraszamy wszystkich nowych pacjentów do naszego gabinetu. Zachęcamy do kontaktu telefonicznego w celu umówienia pierwszej wizyty i konsultacji.
+                        </div>
+                    </div>
+
+                    <!-- FAQ 2 -->
+                    <div class="bg-white rounded-3xl shadow-md overflow-hidden transition-all group">
+                        <button class="w-full flex items-center justify-between p-6 md:p-8 text-left focus:outline-none faq-toggle">
+                            <span class="text-lg md:text-xl font-bold uppercase tracking-tight">Jakie są metody płatności?</span>
+                            <i class="fas fa-plus text-primary text-xl transition-transform"></i>
+                        </button>
+                        <div class="faq-content hidden px-6 md:px-8 pb-8 text-gray-600 text-lg border-t border-gray-50 pt-6">
+                            W naszym gabinecie akceptujemy płatności gotówką oraz wszystkimi popularnymi kartami płatniczymi (Visa, MasterCard).
+                        </div>
+                    </div>
+
+                    <!-- FAQ 3 -->
+                    <div class="bg-white rounded-3xl shadow-md overflow-hidden transition-all group">
+                        <button class="w-full flex items-center justify-between p-6 md:p-8 text-left focus:outline-none faq-toggle">
+                            <span class="text-lg md:text-xl font-bold uppercase tracking-tight">Czy oferujecie leczenie ortodontyczne dla dorosłych?</span>
+                            <i class="fas fa-plus text-primary text-xl transition-transform"></i>
+                        </button>
+                        <div class="faq-content hidden px-6 md:px-8 pb-8 text-gray-600 text-lg border-t border-gray-50 pt-6">
+                            Oczywiście! Oferujemy kompleksowe leczenie ortodontyczne zarówno dla dzieci, jak i dorosłych. Nowoczesne metody pozwalają na skuteczne prostowanie zębów w każdym wieku.
+                        </div>
+                    </div>
+
+                    <!-- FAQ 4 -->
+                    <div class="bg-white rounded-3xl shadow-md overflow-hidden transition-all group">
+                        <button class="w-full flex items-center justify-between p-6 md:p-8 text-left focus:outline-none faq-toggle">
+                            <span class="text-lg md:text-xl font-bold uppercase tracking-tight">Ile kosztuje pierwsza konsultacja?</span>
+                            <i class="fas fa-plus text-primary text-xl transition-transform"></i>
+                        </button>
+                        <div class="faq-content hidden px-6 md:px-8 pb-8 text-gray-600 text-lg border-t border-gray-50 pt-6">
+                            Koszt pierwszej konsultacji jest ustalany indywidualnie w zależności od zakresu potrzebnej oceny (np. konieczności wykonania zdjęć RTG). Prosimy o kontakt telefoniczny w celu uzyskania orientacyjnego cennika.
+                        </div>
+                    </div>
+
+                    <!-- FAQ 5 -->
+                    <div class="bg-white rounded-3xl shadow-md overflow-hidden transition-all group">
+                        <button class="w-full flex items-center justify-between p-6 md:p-8 text-left focus:outline-none faq-toggle">
+                            <span class="text-lg md:text-xl font-bold uppercase tracking-tight">Jak często powinienem odwiedzać stomatologa?</span>
+                            <i class="fas fa-plus text-primary text-xl transition-transform"></i>
+                        </button>
+                        <div class="faq-content hidden px-6 md:px-8 pb-8 text-gray-600 text-lg border-t border-gray-50 pt-6">
+                            Zalecamy wizyty kontrolne co 6-12 miesięcy, w zależności od indywidualnych potrzeb i stanu zdrowia jamy ustnej. Regularność pozwala uniknąć bolesnych i kosztownych problemów w przyszłości.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. CTA CONVERSION SECTION -->
+    <section class="py-24 bg-primary relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <i class="fas fa-tooth text-[30rem] absolute -bottom-20 -right-20 rotate-12"></i>
+        </div>
+        <div class="container mx-auto px-4 md:px-6 relative z-10">
+            <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-12">
+                <div class="text-center md:text-left text-white fade-in-up animate-on-scroll">
+                    <h2 class="font-heading font-extrabold text-4xl md:text-6xl mb-6 uppercase tracking-tighter">
+                        Gotowy na <span class="text-accent1 italic">Zmianę</span>?
+                    </h2>
+                    <p class="text-xl md:text-2xl font-light opacity-90 max-w-xl">
+                        Zadbaj o swój uśmiech już dziś. Konsultacja to pierwszy krok do pewności siebie!
+                    </p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-4 fade-in-up animate-on-scroll">
+                    <a href="tel:+48175862226" class="bg-white text-primary px-10 py-5 rounded-full font-extrabold text-xl shadow-2xl hover:scale-105 transition-all flex items-center justify-center space-x-3">
+                        <i class="fas fa-phone"></i>
+                        <span>ZADZWOŃ TERAZ</span>
+                    </a>
+                    <a href="#kontakt" class="bg-accent2 text-white px-10 py-5 rounded-full font-extrabold text-xl shadow-2xl hover:scale-105 transition-all text-center">
+                        KONTAKT
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. CONTACT SECTION -->
+    <section id="kontakt" class="py-24 md:py-32 bg-white">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <!-- Info Side -->
+                <div class="fade-in-up animate-on-scroll">
+                    <h2 class="font-heading font-extrabold text-4xl md:text-5xl text-content mb-8 uppercase tracking-tighter">
+                        Zapraszamy do <span class="text-primary italic">Kontaktu</span>
+                    </h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                        <div class="bg-surface p-8 rounded-3xl">
+                            <div class="text-primary text-3xl mb-4"><i class="fas fa-location-dot"></i></div>
+                            <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Adres</p>
+                            <p class="text-lg font-bold text-content leading-tight">Narutowicza 11<br>39-300 Mielec, Polska</p>
+                        </div>
+                        <div class="bg-surface p-8 rounded-3xl">
+                            <div class="text-accent2 text-3xl mb-4"><i class="fas fa-phone-alt"></i></div>
+                            <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Telefon</p>
+                            <a href="tel:+48175862226" class="text-xl md:text-2xl font-extrabold text-content hover:text-primary transition-colors">+48 17 586 22 26</a>
+                        </div>
+                        <div class="bg-surface p-8 rounded-3xl">
+                            <div class="text-accent1 text-3xl mb-4"><i class="fas fa-clock"></i></div>
+                            <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Godziny Pracy</p>
+                            <p class="text-lg font-bold text-content leading-tight">Pon. - Pt.: 10:00 - 18:00<br>Sob. - Ndz.: Zamknięte</p>
+                        </div>
+                        <div class="bg-surface p-8 rounded-3xl">
+                            <div class="text-green-500 text-3xl mb-4"><i class="fas fa-envelope"></i></div>
+                            <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">E-mail</p>
+                            <a href="mailto:olojcz@wp.pl" class="text-lg font-bold text-content hover:text-primary transition-colors">olojcz@wp.pl</a>
+                        </div>
+                    </div>
+
+                    <!-- Map -->
+                    <div class="rounded-3xl overflow-hidden shadow-xl border-4 border-surface h-80">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m12!1m3!1d2551.481619463991!2d21.4116043!3d50.297491!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x473d09a0e6981881%3A0x1b402129e1c3140e!2sNarutowicza%2011%2C%2039-300%20Mielec!5e0!3m2!1spl!2spl!4v1714745000000!5m2!1spl!2spl" 
+                            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+
+                <!-- Form Side -->
+                <div class="bg-surface p-8 md:p-12 rounded-[3rem] shadow-2xl scale-in animate-on-scroll">
+                    <h3 class="font-heading font-extrabold text-2xl mb-8 uppercase tracking-tight">Napisz do nas</h3>
+                    <form action="#" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold uppercase tracking-widest text-gray-500 ml-2">Imię</label>
+                                <input type="text" class="w-full bg-white border-2 border-transparent focus:border-primary px-6 py-4 rounded-2xl outline-none transition-all shadow-sm" placeholder="Twoje imię">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold uppercase tracking-widest text-gray-500 ml-2">Nazwisko</label>
+                                <input type="text" class="w-full bg-white border-2 border-transparent focus:border-primary px-6 py-4 rounded-2xl outline-none transition-all shadow-sm" placeholder="Twoje nazwisko">
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold uppercase tracking-widest text-gray-500 ml-2">Email</label>
+                            <input type="email" class="w-full bg-white border-2 border-transparent focus:border-primary px-6 py-4 rounded-2xl outline-none transition-all shadow-sm" placeholder="Adres email">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold uppercase tracking-widest text-gray-500 ml-2">Telefon</label>
+                            <input type="tel" class="w-full bg-white border-2 border-transparent focus:border-primary px-6 py-4 rounded-2xl outline-none transition-all shadow-sm" placeholder="Numer telefonu">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold uppercase tracking-widest text-gray-500 ml-2">Wiadomość</label>
+                            <textarea rows="4" class="w-full bg-white border-2 border-transparent focus:border-primary px-6 py-4 rounded-2xl outline-none transition-all shadow-sm resize-none" placeholder="W czym możemy pomóc?"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-primary hover:bg-[#1976D2] text-white py-5 rounded-2xl font-extrabold text-lg shadow-xl transition-all transform hover:-translate-y-1">
+                            WYŚLIJ WIADOMOŚĆ
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. FOOTER -->
+    <footer class="bg-content text-white py-20 pb-28 md:pb-20">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <!-- Brand -->
+                <div class="col-span-1 lg:col-span-1">
+                    <div class="flex items-center space-x-2 mb-6">
+                        <div class="w-10 h-10 bg-primary flex items-center justify-center rounded-lg shadow-lg">
+                            <i class="fas fa-tooth text-white text-xl"></i>
+                        </div>
+                        <span class="font-heading font-extrabold text-xl leading-tight uppercase">ALEKSANDRA ŁOJCYK</span>
+                    </div>
+                    <p class="text-gray-400 font-light mb-8 max-w-xs leading-relaxed">
+                        Nowoczesna stomatologia i ortodoncja w Mielcu. Tworzymy uśmiechy, które trwają przez całe życie.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="https://www.facebook.com/p/Gabinet-Stomatologiczny-Aleksandra-%C5%81ojczyk-100063628994779/" target="_blank" class="w-10 h-10 bg-white/5 hover:bg-primary transition-all rounded-full flex items-center justify-center text-lg">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/5 hover:bg-accent2 transition-all rounded-full flex items-center justify-center text-lg">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Links -->
+                <div>
+                    <h4 class="font-heading font-extrabold text-lg mb-8 uppercase tracking-widest text-primary">Nawigacja</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#o-nas" class="text-gray-400 hover:text-white transition-colors">O nas</a></li>
+                        <li><a href="#uslugi" class="text-gray-400 hover:text-white transition-colors">Usługi</a></li>
+                        <li><a href="#zespol" class="text-gray-400 hover:text-white transition-colors">Zespół</a></li>
+                        <li><a href="#opinie" class="text-gray-400 hover:text-white transition-colors">Opinie</a></li>
+                        <li><a href="#faq" class="text-gray-400 hover:text-white transition-colors">FAQ</a></li>
+                        <li><a href="#kontakt" class="text-gray-400 hover:text-white transition-colors">Kontakt</a></li>
+                    </ul>
+                </div>
+
+                <!-- Legal -->
+                <div>
+                    <h4 class="font-heading font-extrabold text-lg mb-8 uppercase tracking-widest text-accent1">Informacje</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Polityka Prywatności</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Polityka Cookies</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Regulamin Gabinetu</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">RODO</a></li>
+                    </ul>
+                </div>
+
+                <!-- Hours -->
+                <div>
+                    <h4 class="font-heading font-extrabold text-lg mb-8 uppercase tracking-widest text-accent2">Praca Gabinetu</h4>
+                    <ul class="space-y-4">
+                        <li class="flex justify-between text-gray-400 border-b border-white/5 pb-2">
+                            <span>Poniedziałek</span>
+                            <span class="text-white">10:00 - 18:00</span>
+                        </li>
+                        <li class="flex justify-between text-gray-400 border-b border-white/5 pb-2">
+                            <span>Wtorek</span>
+                            <span class="text-white">10:00 - 18:00</span>
+                        </li>
+                        <li class="flex justify-between text-gray-400 border-b border-white/5 pb-2">
+                            <span>Środa</span>
+                            <span class="text-white">10:00 - 18:00</span>
+                        </li>
+                        <li class="flex justify-between text-gray-400 border-b border-white/5 pb-2">
+                            <span>Czwartek</span>
+                            <span class="text-white">10:00 - 18:00</span>
+                        </li>
+                        <li class="flex justify-between text-gray-400 border-b border-white/5 pb-2">
+                            <span>Piątek</span>
+                            <span class="text-white">10:00 - 18:00</span>
+                        </li>
+                        <li class="flex justify-between text-gray-400">
+                            <span>Sob. - Ndz.</span>
+                            <span class="text-accent2 font-bold">ZAMKNIĘTE</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-white/5 text-center text-gray-500 text-sm font-light">
+                <p>Wszelkie prawa zastrzeżone © 2024 Gabinet Ortodontyczny i Stomatologiczny Łojczyk Aleksandra.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- STICKY MOBILE BOTTOM BAR -->
+    <div class="md:hidden fixed bottom-6 left-4 right-4 z-[100] mobile-bottom-bar flex items-center gap-3">
+        <a href="tel:+48175862226" class="w-14 h-14 bg-accent1 text-content rounded-2xl flex items-center justify-center text-2xl shadow-xl animate-bounce">
+            <i class="fas fa-phone"></i>
+        </a>
+        <a href="tel:+48175862226" class="flex-1 bg-primary text-white py-4 rounded-2xl font-extrabold text-lg shadow-xl text-center">
+            UMÓW WIZYTĘ
+        </a>
+    </div>
+
+    <!-- Scroll to Top -->
+    <button id="back-to-top" class="fixed bottom-24 right-6 md:bottom-10 md:right-10 bg-white text-primary w-12 h-12 rounded-full shadow-2xl flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 z-50 border-2 border-primary/10 hover:bg-primary hover:text-white">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('glass-nav', 'shadow-xl', 'py-2');
+                navbar.classList.remove('py-4');
+            } else {
+                navbar.classList.remove('glass-nav', 'shadow-xl', 'py-2');
+                navbar.classList.add('py-4');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobile-menu');
+        hamburger.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = hamburger.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-xmark');
+        });
+
+        // Close mobile menu on click
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                hamburger.querySelector('i').classList.add('fa-bars');
+                hamburger.querySelector('i').classList.remove('fa-xmark');
+            });
+        });
+
+        // FAQ Toggle
+        const faqToggles = document.querySelectorAll('.faq-toggle');
+        faqToggles.forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                const content = toggle.nextElementSibling;
+                const icon = toggle.querySelector('i');
+                
+                // Close others
+                faqToggles.forEach(other => {
+                    const otherContent = other.nextElementSibling;
+                    const otherIcon = other.querySelector('i');
+                    if (other !== toggle && !otherContent.classList.contains('hidden')) {
+                        otherContent.classList.add('hidden');
+                        otherIcon.classList.replace('fa-minus', 'fa-plus');
+                        other.parentElement.classList.remove('ring-4', 'ring-primary/10');
+                    }
+                });
+
+                content.classList.toggle('hidden');
+                if (content.classList.contains('hidden')) {
+                    icon.classList.replace('fa-minus', 'fa-plus');
+                    toggle.parentElement.classList.remove('ring-4', 'ring-primary/10');
+                } else {
+                    icon.classList.replace('fa-plus', 'fa-minus');
+                    toggle.parentElement.classList.add('ring-4', 'ring-primary/10');
+                }
+            });
+        });
+
+        // Scroll Animations with IntersectionObserver
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Back to top Visibility
+        const backToTopBtn = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+                backToTopBtn.classList.add('opacity-100');
+            } else {
+                backToTopBtn.classList.add('opacity-0', 'pointer-events-none');
+                backToTopBtn.classList.remove('opacity-100');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Smooth scroll for all anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offset = 80;
+                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
